@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Content OS — Post on X while you sleep</title>
+  <meta name="description" content="GhostPoster + TrendArbitrage. Your full X content engine, fully automated. Join the waitlist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0e0e0e;
+      --white: #f8f6f1;
+      --accent: #1a6aff;
+      --accent-dim: #dce9ff;
+      --muted: #6b6b6b;
+      --border: rgba(0,0,0,0.1);
+      --card-bg: #ffffff;
+      --success: #17a34a;
+      --success-bg: #dcfce7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .nav-cta {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* HERO */
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      letter-spacing: 0.02em;
+    }
+    .badge .pulse {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--black);
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .waitlist-form input {
+      flex: 1;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--black);
+      transition: border-color 0.15s;
+    }
+    .waitlist-form input::placeholder { color: #aaa; }
+    .waitlist-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .waitlist-form button {
+      height: 48px;
+      padding: 0 22px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .waitlist-form button:hover { opacity: 0.85; }
+    .waitlist-form button:active { transform: scale(0.97); }
+
+    .success-banner {
+      display: none;
+      background: var(--success-bg);
+      color: var(--success);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .proof {
+      margin-top: 1.25rem;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .proof strong { color: var(--success); }
+
+    /* SECTION SHARED */
+    section { padding: 4rem 2rem; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    /* PROBLEM */
+    .problem { background: #f0ede6; }
+    .problem-text {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    /* TOOLS */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 2rem;
+    }
+    @media (max-width: 560px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    .tool-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .tool-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .tool-icon.blue { background: var(--accent-dim); }
+    .tool-icon.green { background: #dcfce7; }
+    .tool-card h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .tool-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .tool-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f0ede6;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* HOW IT WORKS */
+    .steps { margin-top: 2rem; }
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* PRICING */
+    .pricing-section { background: var(--black); color: var(--white); }
+    .pricing-section .section-label { color: #888; }
+    .pricing-section h2 { color: var(--white); }
+    .pricing-card {
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 2rem;
+      margin-top: 2rem;
+      max-width: 400px;
+    }
+    .price-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+    .price-amount span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: #888;
+    }
+    .price-note { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+    .perk-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .perk-list li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: #ccc;
+    }
+    .perk-list li::before {
+      content: '✓';
+      color: #4ade80;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .pricing-cta {
+      display: block;
+      width: 100%;
+      margin-top: 1.75rem;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .pricing-cta:hover { opacity: 0.88; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .waitlist-form { flex-direction: column; }
+      nav { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="logo">AI Content OS</span>
+    <a href="#waitlist" class="nav-cta">Join waitlist</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="waitlist">
+    <div class="badge">
+      <span class="pulse"></span>
+      Early access — limited spots
+    </div>
+    <h1>Your X account,<br>posting <em>while you sleep</em></h1>
+    <p class="hero-sub">GhostPoster + TrendArbitrage. Two AI tools that run your entire X content engine — sourcing trends, writing threads, posting on schedule. No agency. No ads. No burnout.</p>
+
+    <div class="waitlist-form" id="form-top">
+      <input type="email" id="email-top" placeholder="your@email.com" />
+      <button onclick="submitWaitlist('top')">Join waitlist →</button>
+    </div>
+    <div class="success-banner" id="success-top">🎉 You're on the list! We'll reach out before launch.</div>
+    <p class="proof"><strong>47 people</strong> already waiting · No spam · Unsubscribe anytime</p>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <p class="section-label">The problem</p>
+      <h2>Consistency on X is a full-time job</h2>
+      <p class="problem-text">Most creators post great content for two weeks, then go quiet. Not because they ran out of ideas — because creating every single day is exhausting. AI Content OS handles the engine so you can focus on growing.</p>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section>
+    <div class="container">
+      <p class="section-label">What's inside</p>
+      <h2>Two tools. One content engine.</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon blue">🤖</div>
+          <h3>GhostPoster</h3>
+          <p>Posts 5× per day to your X account using your tone and niche. Set it once, runs forever.</p>
+          <span class="tool-tag">Fully automated</span>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon green">📈</div>
+          <h3>TrendArbitrage</h3>
+          <p>Scans Hacker News every 2 hours, picks the hottest topics, and drafts ready-to-post threads.</p>
+          <span class="tool-tag">Always fresh</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="background: #f0ede6;">
+    <div class="container">
+      <p class="section-label">How it works</p>
+      <h2>Up and running in minutes</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Connect your account</h4>
+            <p>Link your X account and set your niche. Takes under 3 minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>AI learns your voice</h4>
+            <p>GhostPoster generates posts in your style. TrendArbitrage picks topics your audience cares about.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Content goes out on schedule</h4>
+            <p>Posts and threads publish automatically via Typefully. Review, tweak, or let it run hands-free.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Audience grows, funnel fills</h4>
+            <p>Consistent posting builds followers. Followers become leads. Leads become customers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="container">
+      <p class="section-label">Pricing</p>
+      <h2>Simple, flat pricing</h2>
+      <div class="pricing-card">
+        <div style="font-size:13px;color:#888;">AI Content OS — Bundle</div>
+        <div class="price-amount">$29 <span>/ month</span></div>
+        <p class="price-note">Both tools included. Early adopter price locked forever.</p>
+        <ul class="perk-list">
+          <li>GhostPoster — 5 posts/day</li>
+          <li>TrendArbitrage — thread drafts every 2 hrs</li>
+          <li>Typefully scheduling integration</li>
+          <li>Niche & tone customization</li>
+          <li>Early adopter price locked in</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a href="#waitlist" class="pricing-cta">Get early access →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section>
+    <div class="container" style="text-align:center; max-width: 520px;">
+      <h2>Ready to stop<br><em style="font-family:'DM Serif Display',serif; font-style:italic;">grinding</em> and start growing?</h2>
+      <p style="color:var(--muted); margin: 1rem 0 2rem; font-size:16px;">Join the waitlist. We'll send you early access before anyone else.</p>
+      <div class="waitlist-form" id="form-bottom" style="max-width:100%;">
+        <input type="email" id="email-bottom" placeholder="your@email.com" />
+        <button onclick="submitWaitlist('bottom')">Get early access →</button>
+      </div>
+      <div class="success-banner" id="success-bottom">🎉 You're on the list! We'll reach out before launch.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by <a href="https://x.com/fredrick_moobz" target="_blank">@fredrick_moobz</a> · AI Content OS © 2026</p>
+  </footer>
+
+  <script>
+    function submitWaitlist(loc) {
+      const input = document.getElementById('email-' + loc);
+      const email = input.value.trim();
+      if (!email || !email.includes('@')) {
+        input.focus();
+        input.style.borderColor = '#e53e3e';
+        setTimeout(() => input.style.borderColor = '', 1500);
+        return;
+      }
+      const form = document.getElementById('form-' + loc);
+      const success = document.getElementById('success-' + loc);
+
+      // TODO: Replace this URL with your Google Form / ConvertKit / Mailchimp endpoint
+      const FORM_ENDPOINT = 'https://formspree.io/f/xzdwlkpn';
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, timestamp: new Date().toISOString() })
+      }).catch(() => {});
+
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
